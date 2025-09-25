@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Hiring Test App{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome to the Hiring Test Application!</h2>
+    
+    <div class="status-card success">
+        <h3>🎉 Setup Complete!</h3>
+        <p>If you can see this page, your development environment is working correctly.</p>
+        <p>The Flask application is connected to MySQL database successfully.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Users ({{ users|length }})</h3>
+            <p>Total registered users in the system</p>
+            <a href="{{ url_for('main.users_page') }}" class="btn btn-primary">Manage Users</a>
+        </div>
+
+        <div class="card">
+            <h3>Tasks ({{ tasks|length }})</h3>
+            <p>Total tasks in the system</p>
+            <a href="{{ url_for('main.tasks_page') }}" class="btn btn-primary">Manage Tasks</a>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h3>What's Next?</h3>
+        <ul>
+            <li>Explore the Users and Tasks pages</li>
+            <li>Check out the API endpoints at <code>/api/users</code> and <code>/api/tasks</code></li>
+            <li>Review the code structure in your editor</li>
+            <li>Start working on the assigned tasks and bug fixes</li>
+        </ul>
+    </div>
+
+    <div class="tech-stack">
+        <h3>Technology Stack</h3>
+        <div class="tech-grid">
+            <div class="tech-item">
+                <strong>Backend:</strong> Flask (Python)
+            </div>
+            <div class="tech-item">
+                <strong>Database:</strong> MySQL 8.0
+            </div>
+            <div class="tech-item">
+                <strong>Frontend:</strong> HTML, CSS, JavaScript
+            </div>
+            <div class="tech-item">
+                <strong>Environment:</strong> Docker
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
